@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  security:
+    user:
+      name: user
+      password: user
+
+
+scholrforge:
+  auth:
+    jwt:
+      SECRET: ${JWT_SECRET:1234567890qwertyuiopasdfghjklzxcvbnm}
+      ISSUER: ${JWT_ISSUER:dev.akarshmi}
+      ACCESS-TOKEN-TTL: ${JWT_ACCESS_TOKEN_TTL:600}
+      REFRESH-TOKEN-TTL: ${JWT_REFRESH_TOKEN_TTL:36000}
+      REFRESH-TOKEN-COOKIE-NAME: ${JWT_REFRESH_TOKEN_NAME:refreshToken}
+      COOKIE-SECURE: ${JWT_COOKIE_SECURE:true}
+
+
+
+
